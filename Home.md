@@ -2,20 +2,29 @@
 
 ## ⚡ Supercharge Your Laravel Development
 
-Welcome to the comprehensive documentation for Laravel TurboMaker!
+Welcome to the comprehensive documentation for Laravel TurboMaker V2!
 
-A powerful Laravel package that revolutionizes module scaffolding with instant CRUD generation, complete with models, controllers, migrations, tests, views, and more.
+A powerful Laravel package that revolutionizes module scaffolding with **schema-based development**, **28+ field types**, **custom field types**, and instant CRUD generation.
 
-## 🌟 What is Laravel TurboMaker?
+## 🌟 What is Laravel TurboMaker V2?
 
-Laravel TurboMaker is a productivity-focused package designed to **save hours of repetitive setup work**. It provides:
+Laravel TurboMaker is a productivity-focused package designed to **save hours of repetitive setup work**. V2 introduces revolutionary features:
 
+### 🎯 Core Features
+- **📋 Schema-Based Development** – Define your data structure once in YAML
+- **🏷️ 28+ Built-in Field Types** – Cover all Laravel column types plus smart features
+- **🎨 Custom Field Types** – Create your own extensible field types
 - **⚡ One-command scaffolding** – Generate complete CRUD or API modules instantly
 - **📦 Complete structure** – Models, controllers, migrations, requests, resources, views & tests
 - **🔒 Security ready** – Generates Policies and authentication hooks out of the box
 - **🧪 Built-in testing** – Pest tests automatically generated for each action
-- **🔌 Extensible** – Add your own templates or modify the defaults
-- **🌐 API & Web ready** – Separate API Resources & Controllers when needed
+
+### 🆕 V2 Highlights
+- **� YAML Schema System** – Centralized data definition
+- **🏷️ Smart Field Types** – Auto validation, casting, and factory generation
+- **🎨 Extensible Architecture** – Create custom field types easily
+- **🔄 Improved Relationships** – More relationship types and better generation
+- **⚡ Enhanced Performance** – Schema caching and optimized generation
 
 ## 🚀 Quick Navigation
 
@@ -23,32 +32,23 @@ Laravel TurboMaker is a productivity-focused package designed to **save hours of
 Perfect for newcomers to Laravel TurboMaker
 
 - **[📖 Getting Started Guide](Getting-Started)** - Installation, configuration, and your first module
-- **[💡 Examples Collection](Examples)** - Complete working examples and templates
+- **[💡 Examples Collection](Examples)** - Complete working examples and V2 schemas
 - **[🛠️ Configuration Setup](Configuration)** - Configure TurboMaker for your project
 
-### 📚 Core Documentation
+### 🏷️ V2 Field System
+Master the new field type system
+
+- **[�️ Field Types Reference](Field-Types)** - Complete guide to all 28+ field types
+- **[🎨 Custom Field Types](Custom-Field-Types)** - Create your own field types
+- **[📋 Schema System](Schema-System)** - YAML-based schema documentation
+
+### � Core Documentation
 Essential guides for mastering Laravel TurboMaker
 
-- **[🎮 Commands Reference](Commands)** - Complete command documentation
-- **[🔗 Relationships Guide](Relationships)** - Working with model relationships
+- **[� Commands Reference](Commands)** - Complete command documentation with V2 schema commands
+- **[� Relationships Guide](Relationships)** - Working with model relationships
 - **[🎨 Custom Templates](Custom-Templates)** - Customize generated code
 - **[⚡ Advanced Usage](Advanced-Usage)** - Complex patterns and enterprise features
-
-### 🔧 Advanced Features
-For power users and complex scenarios
-
-- **[🏗️ Custom Templates](Custom-Templates)** - Template customization and creation
-- **[🔄 Relationships](Relationships)** - Complex relationship patterns
-- **[⚙️ Configuration](Configuration)** - Advanced configuration options
-- **[🛠️ Commands](Commands)** - Complete CLI reference
-
-### 🎨 Examples & Use Cases
-Real-world examples and patterns
-
-- **[📝 Blog System](Examples#blog-system)** - Complete blog with relationships
-- **[🛒 E-commerce](Examples#ecommerce)** - Complex multi-level relationships
-- **[🌐 API-Only](Examples#api-only)** - REST API development
-- **[🎯 Custom Templates](Examples#custom-templates)** - Template examples
 
 ## 🎓 Learning Paths
 
@@ -56,47 +56,52 @@ Real-world examples and patterns
 Start here if you're new to Laravel TurboMaker
 
 1. **[📖 Getting Started](Getting-Started)** - Install and create your first module
-2. **[💡 Examples](Examples)** - Explore basic examples
-3. **[🎮 Commands](Commands)** - Learn essential commands
+2. **[🏷️ Field Types](Field-Types)** - Learn about available field types
+3. **[💡 Examples](Examples)** - Explore V2 schema examples
 
 ### 👨‍💻 Intermediate Path
-Ready to dive deeper?
+Ready to dive deeper into V2?
 
-1. **[🔗 Relationships](Relationships)** - Master model relationships
-2. **[⚙️ Configuration](Configuration)** - Configure for your needs
-3. **[🎨 Custom Templates](Custom-Templates)** - Customize generated code
-4. **[⚡ Advanced Usage](Advanced-Usage)** - Advanced patterns
+1. **[� Schema System](Schema-System)** - Master YAML-based schemas
+2. **[🔗 Relationships](Relationships)** - Advanced relationship patterns
+3. **[� Commands](Commands)** - Learn schema commands and generation
+4. **[⚙️ Configuration](Configuration)** - Configure for your needs
 
 ### 🚀 Advanced Path
-Become a Laravel TurboMaker expert
+Become a Laravel TurboMaker V2 expert
 
-1. **[⚡ Advanced Usage](Advanced-Usage)** - Complex scaffolding patterns
-2. **[🎨 Custom Templates](Custom-Templates)** - Create custom templates
-3. **[🔧 Configuration](Configuration)** - Team and enterprise setup
+1. **[🎨 Custom Field Types](Custom-Field-Types)** - Create extensible field types
+2. **[⚡ Advanced Usage](Advanced-Usage)** - Complex scaffolding patterns
+3. **[🎨 Custom Templates](Custom-Templates)** - Advanced template customization
 
 ## 🔍 Quick Reference
 
 | Topic | Guide | Description |
 |-------|-------|-------------|
 | Quick Start | [Getting Started](Getting-Started) | Installation and first module |
-| Examples | [Examples](Examples) | Working examples and templates |
+| Field Types | [Field Types](Field-Types) | 28+ built-in field types |
+| Schema System | [Schema System](Schema-System) | YAML-based development |
+| Custom Fields | [Custom Field Types](Custom-Field-Types) | Extensible field architecture |
+| Examples | [Examples](Examples) | V2 schemas and patterns |
 | Commands | [Commands](Commands) | Complete command reference |
 | Relationships | [Relationships](Relationships) | Model relationships |
-| Templates | [Custom Templates](Custom-Templates) | Template customization |
-| Configuration | [Configuration](Configuration) | Setup and configuration |
-| Advanced | [Advanced Usage](Advanced-Usage) | Advanced patterns |
 
-## 💡 Popular Use Cases
+## 💡 Popular V2 Use Cases
 
 ### 🔥 Most Common
-- **CRUD module generation** → [Getting Started](Getting-Started)
-- **API development** → [Commands](Commands#api-commands)
-- **Model relationships** → [Relationships](Relationships)
+- **Schema-based development** → [Schema System](Schema-System)
+- **CRUD from schema** → [Commands](Commands#schema-commands)
+- **Custom field types** → [Custom Field Types](Custom-Field-Types)
 
 ### 🎯 Business Logic
-- **Complex relationships** → [Relationships](Relationships#complex-relationships)
-- **Custom validation** → [Advanced Usage](Advanced-Usage#validation)
-- **Policy generation** → [Commands](Commands#security)
+- **E-commerce schemas** → [Examples](Examples#e-commerce-product-schema)
+- **Complex field validation** → [Field Types](Field-Types)
+- **Custom money/phone fields** → [Custom Field Types](Custom-Field-Types)
+
+### 🏗️ Enterprise Features
+- **Schema validation** → [Schema System](Schema-System#schema-validation)
+- **Field type architecture** → [Custom Field Types](Custom-Field-Types)
+- **Template customization** → [Custom Templates](Custom-Templates)
 
 ### ⚡ Advanced Integration
 - **Custom templates** → [Custom Templates](Custom-Templates)

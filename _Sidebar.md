@@ -13,40 +13,46 @@
 - **[🎨 Custom Templates](Custom-Templates)**
 - **[⚡ Advanced Usage](Advanced-Usage)**
 
-## 🎯 Examples & Use Cases
+## �️ V2 Field System
+- **[🏷️ Field Types](Field-Types)**
+- **[🎨 Custom Field Types](Custom-Field-Types)**
+- **[📋 Schema System](Schema-System)**
+
+## �🎯 Examples & Use Cases
 - **[📝 Blog System](Examples#blog-system)**
-- **[🌐 API-Only App](Examples#api-only-application)**
-- **[🛒 E-commerce](Examples#e-commerce-system)**
-- **[⚙️ Configuration](Examples#configuration-examples)**
-- **[🎨 Templates](Examples#custom-templates)**
+- **[🛒 E-commerce Product](Examples#e-commerce-product-schema)**
+- **[� User Profile](Examples#user-profile-with-custom-fields)**
+- **[📝 Blog Post](Examples#blog-post-with-advanced-features)**
+- **[🏪 Order System](Examples#order-management-system)**
+- **[🎨 Custom Fields](Examples#custom-field-type-examples)**
 
 ## 🎓 Learning Paths
 
 ### 👶 **Beginner**
 1. [📖 Getting Started](Getting-Started)
-2. [💡 Examples](Examples)
-3. [🎮 Commands](Commands)
+2. [🏷️ Field Types](Field-Types)
+3. [💡 Examples](Examples)
 
 ### 👨‍💻 **Intermediate**
-1. [🔗 Relationships](Relationships)
-2. [⚙️ Configuration](Configuration)
-3. [🎨 Custom Templates](Custom-Templates)
+1. [� Schema System](Schema-System)
+2. [�🔗 Relationships](Relationships)
+3. [🎮 Commands](Commands)
 
 ### 🚀 **Advanced**
-1. [⚡ Advanced Usage](Advanced-Usage)
-2. [🎨 Template Customization](Custom-Templates)
-3. [⚙️ Team Configuration](Configuration#team-configuration)
+1. [🎨 Custom Field Types](Custom-Field-Types)
+2. [⚡ Advanced Usage](Advanced-Usage)
+3. [🎨 Custom Templates](Custom-Templates)
 
 ## 🔍 Quick Reference
 
 | Topic | Guide |
 |-------|-------|
 | Installation | [Getting Started](Getting-Started#installation) |
-| First Module | [Getting Started](Getting-Started#your-first-module) |
+| Field Types | [Field Types](Field-Types) |
+| Schema Files | [Schema System](Schema-System) |
+| Custom Fields | [Custom Field Types](Custom-Field-Types) |
 | Commands | [Commands Reference](Commands) |
 | Relationships | [Relationships](Relationships) |
-| Configuration | [Configuration](Configuration) |
-| Templates | [Custom Templates](Custom-Templates) |
 | Examples | [Examples](Examples) |
 
 ---

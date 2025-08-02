@@ -1,6 +1,6 @@
 # 📚 Table of Contents
 
-Complete guide to navigating the Laravel TurboMaker documentation.
+Complete guide to navigating the Laravel TurboMaker V2 documentation.
 
 ## 🚀 Getting Started
 
@@ -13,15 +13,45 @@ Complete guide to navigating the Laravel TurboMaker documentation.
 
 ### 💡 [Examples](Examples)
 - Blog System (User, Post, Comment relationships)
-- API-Only Application (REST API development)
-- E-commerce System (Complex relationships)
-- Configuration Examples (Team setups)
-- Custom Templates (Template customization)
+- **🆕 E-commerce Product Schema** (V2 Schema-based)
+- **🆕 User Profile with Custom Fields** (Custom field types)
+- **🆕 Advanced Blog Post** (Schema with smart features)
+- **🆕 Order Management System** (Complex relationships)
+- **🆕 Custom Field Type Examples** (Money, Phone, Coordinates)
+- V2 Workflow Examples (Schema-first development)
+
+## 🏷️ V2 Field System
+
+### 🏷️ [Field Types Reference](Field-Types)
+- 28+ built-in field types
+- String, integer, numeric, boolean types
+- Date & time types (date, datetime, timestamp)
+- Special types (json, uuid, email, url)
+- Smart features (name-based factory generation)
+- Context-aware validation
+- Automatic casting
+
+### 🎨 [Custom Field Types](Custom-Field-Types)
+- Creating custom field types
+- AbstractFieldType base class
+- FieldTypeInterface implementation
+- Real examples (Money, Phone, Coordinates, Slug, Color)
+- Registration and configuration
+- Advanced patterns and best practices
+
+### 📋 [Schema System](Schema-System)
+- YAML schema file structure
+- Field definitions and options
+- Relationship definitions
+- Schema validation
+- Schema commands (create, validate, list, show)
+- Templates and best practices
 
 ## 📚 Core Documentation
 
 ### 🎮 [Commands Reference](Commands)
 - Core commands (`turbo:make`, `turbo:api`, `turbo:view`, `turbo:test`)
+- **🆕 Schema commands** (`turbo:schema`, `turbo:from-schema`)
 - Options reference (relationships, components, utilities)
 - File generation matrix
 - Common patterns and examples
@@ -31,12 +61,14 @@ Complete guide to navigating the Laravel TurboMaker documentation.
 - Supported relationship types
 - Basic and advanced syntax
 - Real-world examples (Blog, E-commerce, CRM)
+- Schema-based relationships
 - Testing with relationships
 - Best practices and troubleshooting
 
 ### ⚙️ [Configuration](Configuration)
 - Publishing and file structure
 - Configuration options explained
+- Custom field type registration
 - Environment-specific configuration
 - Team configuration
 - Advanced configuration patterns
@@ -44,6 +76,7 @@ Complete guide to navigating the Laravel TurboMaker documentation.
 ### 🎨 [Custom Templates](Custom-Templates)
 - Understanding stubs and placeholders
 - Customization examples
+- V2 schema template integration
 - Advanced customization patterns
 - Best practices
 

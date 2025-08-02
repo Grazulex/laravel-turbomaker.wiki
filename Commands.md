@@ -168,6 +168,178 @@ php artisan turbo:test Invoice --unit
 php artisan turbo:test Post --belongs-to=User --has-many=Comment
 ```
 
+## 📋 Schema Commands
+
+### `turbo:schema create {name}`
+
+Create a new schema file with optional template.
+
+**Signature:**
+```bash
+php artisan turbo:schema create {name} [options]
+```
+
+**Arguments:**
+- `name` - The name of the schema to create (required)
+
+**Options:**
+- `--template=` - Use a predefined template (blog, ecommerce, user)
+- `--force` - Overwrite existing schema file
+
+**Generated Files:**
+- `resources/schemas/{name}.schema.yml`
+
+**Examples:**
+```bash
+# Create basic schema
+php artisan turbo:schema create Product
+
+# Create with blog template
+php artisan turbo:schema create Post --template=blog
+
+# Create with e-commerce template
+php artisan turbo:schema create Product --template=ecommerce
+
+# Overwrite existing schema
+php artisan turbo:schema create User --force
+```
+
+### `turbo:schema validate {name?}`
+
+Validate schema files for syntax and structure errors.
+
+**Signature:**
+```bash
+php artisan turbo:schema validate [name] [options]
+```
+
+**Arguments:**
+- `name` - The name of the schema to validate (optional)
+
+**Options:**
+- `--all` - Validate all schema files
+- `--verbose` - Show detailed validation information
+
+**Examples:**
+```bash
+# Validate specific schema
+php artisan turbo:schema validate Product
+
+# Validate all schemas
+php artisan turbo:schema validate --all
+
+# Detailed validation output
+php artisan turbo:schema validate Product --verbose
+```
+
+### `turbo:schema list`
+
+List all available schema files with basic information.
+
+**Signature:**
+```bash
+php artisan turbo:schema list [options]
+```
+
+**Options:**
+- `--verbose` - Show detailed schema information
+
+**Examples:**
+```bash
+# List all schemas
+php artisan turbo:schema list
+
+# Detailed schema list
+php artisan turbo:schema list --verbose
+```
+
+### `turbo:schema show {name}`
+
+Show detailed information about a specific schema.
+
+**Signature:**
+```bash
+php artisan turbo:schema show {name} [options]
+```
+
+**Arguments:**
+- `name` - The name of the schema to show (required)
+
+**Options:**
+- `--fields` - Show only field definitions
+- `--relationships` - Show only relationships
+- `--json` - Output in JSON format
+
+**Examples:**
+```bash
+# Show complete schema
+php artisan turbo:schema show Product
+
+# Show only fields
+php artisan turbo:schema show Product --fields
+
+# Show only relationships
+php artisan turbo:schema show Product --relationships
+
+# JSON output
+php artisan turbo:schema show Product --json
+```
+
+### `turbo:schema clear-cache`
+
+Clear the schema cache for better performance.
+
+**Signature:**
+```bash
+php artisan turbo:schema clear-cache
+```
+
+**Examples:**
+```bash
+# Clear schema cache
+php artisan turbo:schema clear-cache
+```
+
+### `turbo:from-schema {name}`
+
+Generate complete Laravel module from schema file.
+
+**Signature:**
+```bash
+php artisan turbo:from-schema {name} [options]
+```
+
+**Arguments:**
+- `name` - The name of the schema file to use (required)
+
+**Options:**
+- `--api` - Generate API resources only
+- `--views` - Generate views
+- `--policies` - Generate policies
+- `--factory` - Generate model factory
+- `--seeder` - Generate database seeder
+- `--tests` - Generate Pest tests
+- `--actions` - Generate action classes
+- `--services` - Generate service classes
+- `--rules` - Generate validation rules
+- `--observers` - Generate model observers
+- `--force` - Overwrite existing files
+
+**Examples:**
+```bash
+# Generate from schema
+php artisan turbo:from-schema Product
+
+# Generate API only from schema
+php artisan turbo:from-schema Product --api
+
+# Generate complete module from schema
+php artisan turbo:from-schema Product --views --tests --factory --seeder
+
+# Force regeneration from schema
+php artisan turbo:from-schema Product --force
+```
+
 ## ⚙️ Options Reference
 
 ### 📦 Component Options
@@ -278,4 +450,4 @@ php artisan turbo:view Product
 
 **Laravel TurboMaker** - Commands Reference
 
-[🏠 Home](Home) | [📖 Getting Started](Getting-Started) | [🔗 Relationships](Relationships) | [⚙️ Configuration](Configuration)
+[🏠 Home](Home) | [📖 Getting Started](Getting-Started) | [🔗 Relationships](Relationships) | [📋 Schema System](Schema-System) | [⚙️ Configuration](Configuration)

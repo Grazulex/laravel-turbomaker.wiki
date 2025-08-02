@@ -301,7 +301,533 @@ php artisan turbo:test Product --feature --unit
 php artisan turbo:make Product --api --policies
 ```
 
-## 🔧 Automation Scripts
+## � Schema-Based Examples (V2)
+
+### 🛒 E-commerce Product Schema
+Complete e-commerce product with all V2 features:
+
+**Schema File (`resources/schemas/product.schema.yml`):**
+```yaml
+name: "Product"
+table_name: "products"
+
+fields:
+  name:
+    type: string
+    length: 255
+    nullable: false
+    validation: ["min:3", "max:255"]
+    index: true
+    
+  slug:
+    type: string
+    length: 255
+    unique: true
+    validation: ["regex:/^[a-z0-9-]+$/"]
+    
+  description:
+    type: longText
+    nullable: true
+    
+  price:
+    type: decimal
+    attributes: { precision: 10, scale: 2 }
+    validation: ["numeric", "min:0"]
+    
+  compare_price:
+    type: decimal
+    attributes: { precision: 10, scale: 2 }
+    nullable: true
+    validation: ["numeric", "min:0"]
+    
+  cost_price:
+    type: decimal
+    attributes: { precision: 10, scale: 2 }
+    nullable: true
+    validation: ["numeric", "min:0"]
+    
+  sku:
+    type: string
+    length: 100
+    unique: true
+    nullable: true
+    
+  barcode:
+    type: string
+    length: 100
+    nullable: true
+    
+  stock_quantity:
+    type: integer
+    default: 0
+    validation: ["min:0"]
+    
+  weight:
+    type: decimal
+    attributes: { precision: 8, scale: 2 }
+    nullable: true
+    validation: ["numeric", "min:0"]
+    
+  dimensions:
+    type: json
+    nullable: true
+    comment: "Length, width, height in cm"
+    
+  is_active:
+    type: boolean
+    default: true
+    
+  is_featured:
+    type: boolean
+    default: false
+    
+  meta_title:
+    type: string
+    length: 60
+    nullable: true
+    
+  meta_description:
+    type: string
+    length: 160
+    nullable: true
+    
+  published_at:
+    type: datetime
+    nullable: true
+
+relationships:
+  category:
+    type: belongsTo
+    model: "Category"
+    foreign_key: "category_id"
+    
+  brand:
+    type: belongsTo
+    model: "Brand"
+    foreign_key: "brand_id"
+    
+  tags:
+    type: belongsToMany
+    model: "Tag"
+    pivot_table: "product_tags"
+    
+  images:
+    type: morphMany
+    model: "Image"
+    morph_name: "imageable"
+    
+  reviews:
+    type: hasMany
+    model: "Review"
+    
+  variants:
+    type: hasMany
+    model: "ProductVariant"
+```
+
+**Commands:**
+```bash
+# Create schema
+php artisan turbo:schema create Product --template=ecommerce
+
+# Generate from schema
+php artisan turbo:from-schema Product --views --tests --factory --seeder --policies
+
+# Validate schema
+php artisan turbo:schema validate Product
+```
+
+### 👤 User Profile with Custom Fields
+Advanced user system with custom field types:
+
+**Schema File (`resources/schemas/user.schema.yml`):**
+```yaml
+name: "User"
+table_name: "users"
+
+fields:
+  first_name:
+    type: string
+    length: 100
+    nullable: false
+    validation: ["min:2"]
+    
+  last_name:
+    type: string
+    length: 100
+    nullable: false
+    validation: ["min:2"]
+    
+  email:
+    type: email
+    unique: true
+    
+  phone:
+    type: phone  # Custom field type
+    nullable: true
+    validation: ["phone:international"]
+    
+  birth_date:
+    type: date
+    nullable: true
+    validation: ["before:today"]
+    
+  avatar_url:
+    type: url
+    nullable: true
+    
+  bio:
+    type: text
+    nullable: true
+    validation: ["max:500"]
+    
+  location:
+    type: coordinates  # Custom field type
+    nullable: true
+    
+  website:
+    type: url
+    nullable: true
+    
+  social_links:
+    type: json
+    nullable: true
+    
+  preferences:
+    type: json
+    nullable: true
+    
+  is_verified:
+    type: boolean
+    default: false
+    
+  is_active:
+    type: boolean
+    default: true
+    
+  last_login_at:
+    type: datetime
+    nullable: true
+
+relationships:
+  posts:
+    type: hasMany
+    model: "Post"
+    
+  comments:
+    type: hasMany
+    model: "Comment"
+    
+  profile:
+    type: hasOne
+    model: "UserProfile"
+```
+
+### 📝 Blog Post with Advanced Features
+Modern blog system using schema approach:
+
+**Schema File (`resources/schemas/blog_post.schema.yml`):**
+```yaml
+name: "BlogPost"
+table_name: "blog_posts"
+
+fields:
+  title:
+    type: string
+    length: 255
+    nullable: false
+    validation: ["min:3", "max:255"]
+    index: true
+    
+  slug:
+    type: slug  # Custom field type
+    unique: true
+    
+  excerpt:
+    type: text
+    nullable: true
+    validation: ["max:300"]
+    
+  content:
+    type: longText
+    nullable: false
+    validation: ["min:10"]
+    
+  featured_image:
+    type: url
+    nullable: true
+    
+  status:
+    type: string
+    length: 20
+    default: "draft"
+    validation: ["in:draft,published,archived"]
+    index: true
+    
+  reading_time:
+    type: integer
+    nullable: true
+    validation: ["min:1"]
+    comment: "Estimated reading time in minutes"
+    
+  view_count:
+    type: unsignedBigInteger
+    default: 0
+    
+  like_count:
+    type: unsignedBigInteger
+    default: 0
+    
+  seo_title:
+    type: string
+    length: 60
+    nullable: true
+    
+  seo_description:
+    type: string
+    length: 160
+    nullable: true
+    
+  featured_until:
+    type: datetime
+    nullable: true
+    
+  published_at:
+    type: datetime
+    nullable: true
+
+relationships:
+  author:
+    type: belongsTo
+    model: "User"
+    foreign_key: "author_id"
+    
+  category:
+    type: belongsTo
+    model: "Category"
+    
+  tags:
+    type: belongsToMany
+    model: "Tag"
+    pivot_table: "blog_post_tags"
+    
+  comments:
+    type: hasMany
+    model: "Comment"
+    
+  likes:
+    type: morphMany
+    model: "Like"
+    morph_name: "likeable"
+```
+
+### 🏪 Order Management System
+Complex order system demonstrating relationships:
+
+**Schema File (`resources/schemas/order.schema.yml`):**
+```yaml
+name: "Order"
+table_name: "orders"
+
+fields:
+  order_number:
+    type: string
+    length: 20
+    unique: true
+    
+  status:
+    type: string
+    length: 20
+    default: "pending"
+    validation: ["in:pending,processing,shipped,delivered,cancelled"]
+    index: true
+    
+  subtotal:
+    type: money  # Custom field type
+    validation: ["numeric", "min:0"]
+    
+  tax_amount:
+    type: money
+    validation: ["numeric", "min:0"]
+    
+  shipping_amount:
+    type: money
+    validation: ["numeric", "min:0"]
+    
+  discount_amount:
+    type: money
+    default: 0
+    validation: ["numeric", "min:0"]
+    
+  total_amount:
+    type: money
+    validation: ["numeric", "min:0"]
+    
+  currency:
+    type: string
+    length: 3
+    default: "USD"
+    
+  notes:
+    type: text
+    nullable: true
+    
+  shipped_at:
+    type: datetime
+    nullable: true
+    
+  delivered_at:
+    type: datetime
+    nullable: true
+
+relationships:
+  customer:
+    type: belongsTo
+    model: "User"
+    foreign_key: "customer_id"
+    
+  items:
+    type: hasMany
+    model: "OrderItem"
+    
+  shipping_address:
+    type: belongsTo
+    model: "Address"
+    foreign_key: "shipping_address_id"
+    
+  billing_address:
+    type: belongsTo
+    model: "Address"
+    foreign_key: "billing_address_id"
+    
+  payments:
+    type: hasMany
+    model: "Payment"
+```
+
+## 🎨 Custom Field Type Examples
+
+### 💰 Money Field Type
+```php
+// app/TurboMaker/FieldTypes/MoneyFieldType.php
+class MoneyFieldType extends AbstractFieldType
+{
+    public function getMigrationDefinition(): string
+    {
+        $precision = $this->getAttribute('precision', 10);
+        $scale = $this->getAttribute('scale', 2);
+        
+        return "decimal('{$this->name}', {$precision}, {$scale})";
+    }
+    
+    public function getValidationRules(): array
+    {
+        return array_merge(parent::getValidationRules(), [
+            'numeric',
+            'min:0'
+        ]);
+    }
+    
+    public function getCastType(): ?string
+    {
+        return 'decimal:' . $this->getAttribute('scale', 2);
+    }
+}
+```
+
+### 📱 Phone Field Type
+```php
+// app/TurboMaker/FieldTypes/PhoneFieldType.php
+class PhoneFieldType extends AbstractFieldType
+{
+    public function getMigrationDefinition(): string
+    {
+        $length = $this->getAttribute('length', 20);
+        return "string('{$this->name}', {$length})";
+    }
+    
+    public function getValidationRules(): array
+    {
+        $format = $this->getAttribute('format', 'international');
+        return array_merge(parent::getValidationRules(), [
+            "phone:{$format}"
+        ]);
+    }
+    
+    public function getFactoryDefinition(): string
+    {
+        return 'fake()->phoneNumber()';
+    }
+}
+```
+
+### 🗺️ Coordinates Field Type
+```php
+// app/TurboMaker/FieldTypes/CoordinatesFieldType.php
+class CoordinatesFieldType extends AbstractFieldType
+{
+    public function getMigrationDefinition(): string
+    {
+        return "json('{$this->name}')";
+    }
+    
+    public function getValidationRules(): array
+    {
+        return array_merge(parent::getValidationRules(), [
+            'array',
+            'required_array_keys:lat,lng'
+        ]);
+    }
+    
+    public function getCastType(): ?string
+    {
+        return 'array';
+    }
+    
+    public function getFactoryDefinition(): string
+    {
+        return "['lat' => fake()->latitude(), 'lng' => fake()->longitude()]";
+    }
+}
+```
+
+## 🚀 V2 Workflow Examples
+
+### 📋 Schema-First Development
+```bash
+# 1. Create schema with template
+php artisan turbo:schema create Product --template=ecommerce
+
+# 2. Customize schema in resources/schemas/product.schema.yml
+
+# 3. Validate schema
+php artisan turbo:schema validate Product
+
+# 4. Generate complete module from schema
+php artisan turbo:from-schema Product --views --tests --factory --seeder --policies
+
+# 5. Run migrations
+php artisan migrate --seed
+```
+
+### 🎨 Custom Field Type Development
+```bash
+# 1. Create custom field type
+php artisan make:field-type Money
+
+# 2. Register in config/turbomaker.php
+
+# 3. Use in schema
+# fields:
+#   price:
+#     type: money
+#     attributes: { precision: 10, scale: 2 }
+
+# 4. Generate from schema
+php artisan turbo:from-schema Product
+```
+
+## �🔧 Automation Scripts
 
 ### 📦 Batch Generation Script
 ```bash
@@ -338,6 +864,6 @@ echo "All tests generated!"
 
 **Laravel TurboMaker** - Examples Collection
 
-[🏠 Home](Home) | [📖 Getting Started](Getting-Started) | [🎮 Commands](Commands) | [🔗 Relationships](Relationships)
+[🏠 Home](Home) | [📖 Getting Started](Getting-Started) | [🎮 Commands](Commands) | [🏷️ Field Types](Field-Types) | [🎨 Custom Field Types](Custom-Field-Types) | [📋 Schema System](Schema-System)
 
 Happy coding! 🚀
