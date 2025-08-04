@@ -345,10 +345,9 @@ php artisan turbo:make Order --services --actions --observers --tests
 ```
 
 ### 🧪 Test-Driven Development
-Generate tests first, then implement:
+Generate modules with comprehensive testing:
 ```bash
-php artisan turbo:test Product --feature --unit
-php artisan turbo:make Product --api --policies
+php artisan turbo:make Product --tests --factory --api --policies
 ```
 
 ## � Schema-Based Examples (V2)
@@ -903,11 +902,11 @@ echo "Run 'php artisan migrate --seed' to set up the database."
 MODELS=("User" "Post" "Category" "Comment")
 
 for model in "${MODELS[@]}"; do
-    echo "Generating tests for $model..."
-    php artisan turbo:test "$model" --feature --unit --force
+    echo "Generating module with tests for $model..."
+    php artisan turbo:make "$model" --tests --factory --force
 done
 
-echo "All tests generated!"
+echo "All modules with tests generated!"
 ```
 
 ---

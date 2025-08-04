@@ -61,8 +61,8 @@ Complete guide to navigating the Laravel TurboMaker V2.1.0 documentation with **
 ## 📚 Core V2.1.0 Documentation
 
 ### 🎮 [Commands Reference](Commands)
-- Core commands (`turbo:make`, `turbo:api`, `turbo:view`, `turbo:test`)
-- **🆕 Schema commands** (`turbo:schema`, `turbo:from-schema`)
+- Core commands (`turbo:make`, `turbo:api`, `turbo:schema`)
+- **🆕 Schema commands** (create, list, show, validate, diff, optimize)
 - Options reference (relationships, components, utilities)
 - File generation matrix
 - Common patterns and examples

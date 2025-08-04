@@ -103,10 +103,12 @@ php artisan turbo:fragments Post --analyze
 # 📊 Total time: 75ms (95% faster than traditional)
 ```
 
-### 🧪 Fragment Export/Import
+### 🧪 Add Tests
 
 ```bash
-php artisan turbo:test Product
+# Tests are generated as part of turbo:make or turbo:api
+php artisan turbo:make Product --tests
+php artisan turbo:api Product --tests
 ```
 
 ## 🔗 Adding Relationships
@@ -191,8 +193,7 @@ tests/
 |---------|---------|
 | `turbo:make {name}` | Generate complete module |
 | `turbo:api {name}` | Generate API-only module |
-| `turbo:view {name}` | Generate views only |
-| `turbo:test {name}` | Generate tests only |
+| `turbo:schema {action}` | Manage YAML schemas |
 
 ## 🎯 Next Steps
 

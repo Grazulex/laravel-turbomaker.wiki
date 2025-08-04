@@ -89,14 +89,14 @@ Organize by features rather than file types:
 
 ### 🔄 Test-Driven Development (TDD)
 
-Generate tests first, then implement:
+Generate modules with comprehensive testing:
 
 ```bash
-# Generate tests first
-php artisan turbo:test Product --feature --unit --factory
+# Generate module with tests included
+php artisan turbo:make Product --tests --factory --api --policies --services
 
-# Then generate the actual module
-php artisan turbo:make Product --api --policies --services
+# Or API with tests
+php artisan turbo:api Product --tests --factory --policies --services
 ```
 
 ### 📋 Comprehensive Testing
@@ -136,9 +136,9 @@ php artisan turbo:api Product --tests --factory --policies
 php artisan turbo:api Category --tests --factory
 php artisan turbo:api Order --belongs-to=User --has-many=OrderItem --tests --policies
 
-# Add views later if needed
-php artisan turbo:view Product
-php artisan turbo:view Category
+# Add views by generating full modules instead
+php artisan turbo:make Product  # Will include views by default
+php artisan turbo:make Category
 ```
 
 ### 📊 Versioned APIs
@@ -279,11 +279,11 @@ Generate comprehensive test suites:
 MODELS=("User" "Product" "Category" "Order" "OrderItem" "Payment" "Review")
 
 for model in "${MODELS[@]}"; do
-    echo "Generating tests for $model..."
-    php artisan turbo:test "$model" --feature --unit --force
+    echo "Generating module with tests for $model..."
+    php artisan turbo:make "$model" --tests --factory --force
 done
 
-echo "All tests generated!"
+echo "All modules with tests generated!"
 ```
 
 ## 🔧 Custom Workflows

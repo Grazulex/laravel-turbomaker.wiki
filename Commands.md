@@ -1,495 +1,546 @@
 # ⚡ Commands Reference - TurboMaker V2.1.0
 
-Complete reference for all Laravel TurboMaker V2.1.0 commands powered by **Fragment Architecture** and **Laravel ModelSchema**.
+Complete reference for all Laravel TurboMaker V2.1.0 commands with **ModelSchema integration** and **65+ field types**.
 
-## 🧩 Fragment Architecture Commands
+## 🎯 Core Commands
 
-### `turbo:fragments {name}`
+### `turbo:make {name}`
 
-Generate a complete Laravel module using the revolutionary Fragment Architecture for 95% performance improvement.
+Generate a complete Laravel module with all components using ModelSchema Enterprise features.
 
 **Signature:**
 ```bash
-php artisan turbo:fragments {name} [options]
+php artisan turbo:make {name} [options]
 ```
 
 **Arguments:**
 - `name` - The name of the module to generate (required)
 
 **V2.1.0 Options:**
-- `--only=*` - Generate specific components only (model,migration,factory,seeder,controllers,requests,resources,tests,policies,observers,services,actions,rules)
-- `--analyze` - Show performance analysis during generation
-- `--export=path` - Export fragments to directory for later injection
-- `--no-cache` - Disable fragment caching for this generation
-- `--schema=path` - Use specific ModelSchema YAML file
-- `--enterprise` - Enable enterprise field types and features
-
-**Performance Example:**
-```bash
-php artisan turbo:fragments Product --analyze
-
-Generating Product fragments...
-✅ Schema parsed: 12ms
-✅ Fragments generated: 45ms  
-✅ Components injected: 18ms
-📊 Total time: 75ms (95% faster than traditional)
-```
-- `--has-many=*` - Add has-many relationships
-- `--has-one=*` - Add has-one relationships
-- `--force` - Overwrite existing files
-
-**Examples:**
-```bash
-# Basic fragment generation
-php artisan turbo:fragments Post
-
-# Generate specific components only
-php artisan turbo:fragments Product --only=model,migration,factory
-
-# Enterprise components
-php artisan turbo:fragments Order --only=observers,services,actions,rules
-
-# With performance analysis
-php artisan turbo:fragments User --analyze
-
-# Export fragments for later use
-php artisan turbo:fragments Blog --export=storage/fragments/
-
-# Use custom ModelSchema file
-php artisan turbo:fragments Product --schema=custom/product.yaml
-
-# Enterprise features enabled
-php artisan turbo:fragments Financial --enterprise
-```
-
-### `turbo:inject {path} {target}`
-
-Inject previously exported fragments into target directory.
-
-**Signature:**
-```bash
-php artisan turbo:inject {fragmentPath} {targetPath} [options]
-```
-
-**Arguments:**
-- `fragmentPath` - Path to exported fragments directory
-- `targetPath` - Target directory for injection (app/, database/, etc.)
-
-**Options:**
-- `--only=*` - Inject only specific component types
-- `--force` - Overwrite existing files
-- `--dry-run` - Show what would be injected without doing it
-
-**Examples:**
-```bash
-# Inject all exported fragments
-php artisan turbo:inject storage/fragments/user/ app/
-
-# Inject only models and migrations
-php artisan turbo:inject storage/fragments/product/ app/ --only=model,migration
-
-# Dry run to see what would be done
-php artisan turbo:inject storage/fragments/order/ app/ --dry-run
-```
-
-### `turbo:benchmark`
-
-Performance benchmarking and comparison tools.
-
-**Signature:**
-```bash
-php artisan turbo:benchmark [options]
-```
-
-**Options:**
-- `--compare` - Compare V2.0 vs V2.1.0 performance
-- `--module=name` - Benchmark specific module generation
-- `--iterations=N` - Number of benchmark iterations (default: 10)
-
-**Examples:**
-```bash
-# Compare performance between versions
-php artisan turbo:benchmark --compare
-
-# Benchmark specific module
-php artisan turbo:benchmark --module=Product --iterations=20
-```
-- `--belongs-to=*` - Add belongs-to relationships
-- `--has-many=*` - Add has-many relationships
-- `--has-one=*` - Add has-one relationships
-- `--force` - Overwrite existing files
-
-**Generated Files:**
-- Model
-- Migration
-- API Controller
-- API Resource
-- Form Requests (Store/Update)
-- Tests (if requested)
-
-**Examples:**
-```bash
-# Basic API module
-php artisan turbo:api Product
-
-# API module with relationships
-php artisan turbo:api Order --belongs-to=User --has-many=OrderItem
-
-# API module with all features
-php artisan turbo:api Invoice --factory --seeder --tests --actions --services
-```
-
-### `turbo:view {name}`
-
-Generate only the views for a Laravel module.
-
-**Signature:**
-```bash
-php artisan turbo:view {name} [options]
-```
-
-**Arguments:**
-- `name` - The name of the module to generate views for (required)
-
-**Options:**
-- `--relationships=` - Define relationships (format: "user:belongsTo,posts:hasMany")
-- `--force` - Overwrite existing files
-
-**Generated Files:**
-- `resources/views/{name}/index.blade.php`
-- `resources/views/{name}/create.blade.php`
-- `resources/views/{name}/edit.blade.php`
-- `resources/views/{name}/show.blade.php`
-
-**Examples:**
-```bash
-# Generate views for existing model
-php artisan turbo:view Product
-
-# Generate views with relationship context
-php artisan turbo:view Post --relationships="user:belongsTo,comments:hasMany"
-```
-
-### `turbo:test {name}`
-
-Generate Pest tests for an existing Laravel module.
-
-**Signature:**
-```bash
-php artisan turbo:test {name} [options]
-```
-
-**Arguments:**
-- `name` - The name of the module to generate tests for (required)
-
-**Options:**
-- `--relationships=` - Define relationships (format: "user:belongsTo,posts:hasMany")
-- `--unit` - Generate only unit tests
-- `--feature` - Generate only feature tests
-- `--belongs-to=*` - Add belongs-to relationships for test context
-- `--has-many=*` - Add has-many relationships for test context
-- `--has-one=*` - Add has-one relationships for test context
-- `--force` - Overwrite existing files
-
-**Generated Files:**
-- `tests/Feature/{Name}Test.php` (unless --unit only)
-- `tests/Unit/{Name}Test.php` (unless --feature only)
-
-**Examples:**
-```bash
-# Generate all tests
-php artisan turbo:test Product
-
-# Generate only feature tests
-php artisan turbo:test Order --feature
-
-# Generate only unit tests
-php artisan turbo:test Invoice --unit
-
-# Generate tests with relationship context
-php artisan turbo:test Post --belongs-to=User --has-many=Comment
-```
-
-## 📋 Schema Commands
-
-### `turbo:schema create {name}`
-
-Create a new schema file with optional template.
-
-**Signature:**
-```bash
-php artisan turbo:schema create {name} [options]
-```
-
-**Arguments:**
-- `name` - The name of the schema to create (required)
-
-**Options:**
-- `--template=` - Use a predefined template (blog, ecommerce, user)
-- `--force` - Overwrite existing schema file
-
-**Generated Files:**
-- `resources/schemas/{name}.schema.yml`
-
-**Examples:**
-```bash
-# Create basic schema
-php artisan turbo:schema create Product
-
-# Create with blog template
-php artisan turbo:schema create Post --template=blog
-
-# Create with e-commerce template
-php artisan turbo:schema create Product --template=ecommerce
-
-# Overwrite existing schema
-php artisan turbo:schema create User --force
-```
-
-### `turbo:schema validate {name?}`
-
-Validate schema files for syntax and structure errors.
-
-**Signature:**
-```bash
-php artisan turbo:schema validate [name] [options]
-```
-
-**Arguments:**
-- `name` - The name of the schema to validate (optional)
-
-**Options:**
-- `--all` - Validate all schema files
-- `--verbose` - Show detailed validation information
-
-**Examples:**
-```bash
-# Validate specific schema
-php artisan turbo:schema validate Product
-
-# Validate all schemas
-php artisan turbo:schema validate --all
-
-# Detailed validation output
-php artisan turbo:schema validate Product --verbose
-```
-
-### `turbo:schema list`
-
-List all available schema files with basic information.
-
-**Signature:**
-```bash
-php artisan turbo:schema list [options]
-```
-
-**Options:**
-- `--verbose` - Show detailed schema information
-
-**Examples:**
-```bash
-# List all schemas
-php artisan turbo:schema list
-
-# Detailed schema list
-php artisan turbo:schema list --verbose
-```
-
-### `turbo:schema show {name}`
-
-Show detailed information about a specific schema.
-
-**Signature:**
-```bash
-php artisan turbo:schema show {name} [options]
-```
-
-**Arguments:**
-- `name` - The name of the schema to show (required)
-
-**Options:**
-- `--fields` - Show only field definitions
-- `--relationships` - Show only relationships
-- `--json` - Output in JSON format
-
-**Examples:**
-```bash
-# Show complete schema
-php artisan turbo:schema show Product
-
-# Show only fields
-php artisan turbo:schema show Product --fields
-
-# Show only relationships
-php artisan turbo:schema show Product --relationships
-
-# JSON output
-php artisan turbo:schema show Product --json
-```
-
-### `turbo:schema clear-cache`
-
-Clear the schema cache for better performance.
-
-**Signature:**
-```bash
-php artisan turbo:schema clear-cache
-```
-
-**Examples:**
-```bash
-# Clear schema cache
-php artisan turbo:schema clear-cache
-```
-
-### `turbo:from-schema {name}`
-
-Generate complete Laravel module from schema file.
-
-**Signature:**
-```bash
-php artisan turbo:from-schema {name} [options]
-```
-
-**Arguments:**
-- `name` - The name of the schema file to use (required)
-
-**Options:**
-- `--api` - Generate API resources only
-- `--views` - Generate views
-- `--policies` - Generate policies
+- `--schema=path|name|inline` - Schema file path, name, or inline YAML definition
+- `--fields="name:string,email:email"` - Quick field definition with modifiers
+- `--api` - Generate API resources only (no views)
+- `--views` - Generate views (default: true unless --api)
+- `--tests` - Generate Pest tests
 - `--factory` - Generate model factory
 - `--seeder` - Generate database seeder
-- `--tests` - Generate Pest tests
-- `--actions` - Generate action classes
-- `--services` - Generate service classes
-- `--rules` - Generate validation rules
-- `--observers` - Generate model observers
+- `--policies` - Generate policies for authorization
+- `--actions` - Generate action classes (business logic)
+- `--services` - Generate service classes (business layer)
+- `--rules` - Generate custom validation rules
+- `--observers` - Generate model observers (event handlers)
+- `--belongs-to=Model` - Add belongs-to relationships (multiple)
+- `--has-many=Model` - Add has-many relationships (multiple)
+- `--has-one=Model` - Add has-one relationships (multiple)
+- `--optimize` - Enable ModelSchema optimization (lazy loading, streaming)
+- `--fragments` - Use fragment-based generation for performance
 - `--force` - Overwrite existing files
 
+**What's Generated:**
+- **Model**: `app/Models/{Name}.php` with relationships and optimizations
+- **Controllers**: Web & API controllers with CRUD operations
+- **Migrations**: Database table with proper columns, indexes, and constraints
+- **Form Requests**: Validation for Store/Update operations with enterprise rules
+- **API Resources**: JSON transformations for API responses
+- **Views**: Complete CRUD views (index, create, edit, show) - unless --api
+- **Routes**: Both web and API routes with correct naming
+- **Tests**: Feature and unit tests using Pest framework (optional)
+- **Factory**: Model factory for testing and seeding (optional)
+- **Seeder**: Database seeder with realistic data (optional)
+- **Policies**: Authorization policies for actions (optional)
+- **Actions**: Business logic action classes (optional)
+- **Services**: Service layer classes (optional)
+- **Rules**: Custom validation rules (optional)
+- **Observers**: Model event observers (optional)
+
+**Schema Resolution:**
+The `--schema` option supports multiple formats:
+- **File path**: `--schema=resources/schemas/product.schema.yml`
+- **Schema name**: `--schema=Product` (searches in resources/schemas/)
+- **Inline YAML**: `--schema="fields: {name: {type: string}}"`
+
+**Field Definition with Modifiers:**
+```bash
+# Basic types with modifiers
+--fields="name:string:nullable,email:email:unique,age:integer:index"
+
+# String length specification
+--fields="name:string:255:nullable,code:string:10:unique"
+
+# Complex enterprise fields
+--fields="price:money:nullable,location:point:index,data:encrypted"
+```
+
 **Examples:**
+
+**Basic Generation:**
 ```bash
-# Generate from schema
-php artisan turbo:from-schema Product
+# Simple module
+php artisan turbo:make Post
 
-# Generate API only from schema
-php artisan turbo:from-schema Product --api
+# API-only module
+php artisan turbo:make Product --api
 
-# Generate complete module from schema
-php artisan turbo:from-schema Product --views --tests --factory --seeder
-
-# Force regeneration from schema
-php artisan turbo:from-schema Product --force
+# Module with all components
+php artisan turbo:make Order --tests --factory --seeder --policies
 ```
 
-## ⚙️ Options Reference
-
-### 📦 Component Options
-
-| Option | Description | Affects |
-|--------|-------------|---------|
-| `--api` | Generate API-only (no views) | Controllers, routes |
-| `--views` | Include view generation | Blade templates |
-| `--policies` | Generate authorization policies | Policy classes |
-| `--factory` | Generate model factories | Database factories |
-| `--seeder` | Generate database seeders | Database seeders |
-| `--tests` | Generate Pest tests | Feature & unit tests |
-| `--actions` | Generate action classes | Action pattern classes |
-| `--services` | Generate service classes | Service layer classes |
-| `--rules` | Generate validation rules | Custom validation rules |
-| `--observers` | Generate model observers | Model event observers |
-
-### 🔗 Relationship Options
-
-| Option | Description | Example |
-|--------|-------------|---------|
-| `--belongs-to=Model` | Add belongsTo relationship | `--belongs-to=User` |
-| `--has-many=Model` | Add hasMany relationship | `--has-many=Comment` |
-| `--has-one=Model` | Add hasOne relationship | `--has-one=Profile` |
-| `--relationships=` | Define multiple relationships | `--relationships="user:belongsTo,posts:hasMany"` |
-
-### 🔧 Utility Options
-
-| Option | Description |
-|--------|-------------|
-| `--force` | Overwrite existing files without confirmation |
-
-## 📊 File Generation Matrix
-
-This table shows which files are generated by each command and option combination:
-
-| Component | `turbo:make` | `turbo:api` | `turbo:view` | `turbo:test` |
-|-----------|--------------|-------------|--------------|--------------|
-| Model | ✅ | ✅ | ❌ | ❌ |
-| Migration | ✅ | ✅ | ❌ | ❌ |
-| Web Controller | ✅ | ❌ | ❌ | ❌ |
-| API Controller | ✅ | ✅ | ❌ | ❌ |
-| Form Requests | ✅ | ✅ | ❌ | ❌ |
-| API Resource | ✅ | ✅ | ❌ | ❌ |
-| Views | ✅ (unless --api) | ❌ | ✅ | ❌ |
-| Routes | ✅ | ✅ | ❌ | ❌ |
-| Tests | ✅ (with --tests) | ✅ (with --tests) | ❌ | ✅ |
-| Factory | ✅ (with --factory) | ✅ (with --factory) | ❌ | ❌ |
-| Seeder | ✅ (with --seeder) | ✅ (with --seeder) | ❌ | ❌ |
-| Policy | ✅ (with --policies) | ✅ (with --policies) | ❌ | ❌ |
-| Actions | ✅ (with --actions) | ✅ (with --actions) | ❌ | ❌ |
-| Services | ✅ (with --services) | ✅ (with --services) | ❌ | ❌ |
-| Rules | ✅ (with --rules) | ✅ (with --rules) | ❌ | ❌ |
-| Observers | ✅ (with --observers) | ✅ (with --observers) | ❌ | ❌ |
-
-## 🚀 Common Patterns
-
-### 🏗️ Full-Stack Development
+**Schema-Based Generation:**
 ```bash
-# Complete CRUD with all features
-php artisan turbo:make Product --policies --factory --seeder --tests --actions --services --rules
+# Using existing schema file
+php artisan turbo:make Product --schema=Product
+
+# Using schema with optimization
+php artisan turbo:make Product --schema=Product --optimize --fragments
+
+# Inline schema definition
+php artisan turbo:make Product --schema="fields: {name: {type: string}, price: {type: money}}"
 ```
 
-### 🌐 API Development
+**Quick Field Definition:**
 ```bash
-# API-first with testing
-php artisan turbo:api Order --tests --factory --seeder --policies
+# Basic fields
+php artisan turbo:make Product --fields="name:string,price:money,active:boolean"
+
+# With modifiers and relationships
+php artisan turbo:make Comment --fields="content:text:nullable,rating:integer:index" --belongs-to=Post --belongs-to=User
+
+# Complex enterprise fields
+php artisan turbo:make Store --fields="name:string:255,location:point:index,data:encrypted:nullable"
 ```
 
-### ⚡ Rapid Prototyping
+**Enterprise Components:**
 ```bash
-# Quick model with basic features
-php artisan turbo:make Post --factory --seeder
+# Full enterprise module
+php artisan turbo:make Order \
+  --schema=Order \
+  --tests \
+  --factory \
+  --seeder \
+  --policies \
+  --actions \
+  --services \
+  --rules \
+  --observers \
+  --optimize \
+  --fragments
+
+# Service-oriented architecture
+php artisan turbo:make Payment \
+  --api \
+  --services \
+  --actions \
+  --rules \
+  --tests \
+  --policies
 ```
 
-### 🧪 Testing Existing Code
+**Relationship Management:**
 ```bash
-# Add comprehensive tests to existing models
-php artisan turbo:test User --belongs-to=Role --has-many=Post
+# Multiple relationships
+php artisan turbo:make OrderItem \
+  --belongs-to=Order \
+  --belongs-to=Product \
+  --has-one=Invoice
+
+# E-commerce example
+php artisan turbo:make Product \
+  --has-many=Review \
+  --has-many=OrderItem \
+  --belongs-to=Category
 ```
 
-### 🔄 Adding Views to API
+**Performance Optimization:**
 ```bash
-# First create API
+# Optimized generation with fragments
+php artisan turbo:make LargeDataset --optimize --fragments
+
+# API with streaming optimization
+php artisan turbo:make Analytics --api --optimize --fragments
+```
+
+### `turbo:api {name}`
+
+Generate API-only components (no views) with authentication and authorization for Laravel modules.
+
+**Signature:**
+```bash
+php artisan turbo:api {name} [options]
+```
+
+**Arguments:**
+- `name` - The name of the module to generate API for (required)
+
+**V2.1.0 Options:**
+- `--relationships="user:belongsTo,posts:hasMany"` - Define relationships in format notation
+- `--factory` - Generate model factory
+- `--seeder` - Generate database seeder
+- `--tests` - Generate API tests
+- `--actions` - Generate action classes (business logic)
+- `--services` - Generate service classes (business layer)
+- `--rules` - Generate custom validation rules
+- `--observers` - Generate model observers (event handlers)
+- `--policies` - Generate authorization policies
+- `--belongs-to=Model` - Add belongs-to relationships (multiple)
+- `--has-many=Model` - Add has-many relationships (multiple)
+- `--has-one=Model` - Add has-one relationships (multiple)
+- `--force` - Overwrite existing files
+
+**What's Generated (API-Only):**
+- **Model**: `app/Models/{Name}.php` with relationships
+- **API Controller**: `app/Http/Controllers/{Name}Controller.php` with CRUD operations
+- **Form Requests**: Store/Update validation requests for API endpoints
+- **API Resources**: JSON transformations for API responses
+- **Migration**: Database table with proper columns and indexes
+- **Routes**: API routes in `routes/api.php` with RESTful endpoints
+- **Tests**: API feature tests for endpoints (optional)
+- **Factory**: Model factory for testing and seeding (optional)
+- **Seeder**: Database seeder with realistic data (optional)
+- **Policies**: Authorization policies for API actions (optional)
+- **Actions**: Business logic action classes (optional)
+- **Services**: Service layer classes (optional)
+- **Rules**: Custom validation rules (optional)
+- **Observers**: Model event observers (optional)
+
+**Relationship Definition Formats:**
+
+**Option 1: Inline relationships**
+```bash
+--relationships="user:belongsTo,posts:hasMany,profile:hasOne"
+```
+
+**Option 2: Individual relationship options**
+```bash
+--belongs-to=User --belongs-to=Category --has-many=Comment --has-one=Profile
+```
+
+**Examples:**
+
+**Basic API Generation:**
+```bash
+# Simple API module
 php artisan turbo:api Product
 
-# Then add views
-php artisan turbo:view Product
+# API with tests and policies
+php artisan turbo:api Product --tests --policies
+
+# API with factory and seeder
+php artisan turbo:api Product --factory --seeder
 ```
 
-## 📋 Exit Codes
+**Enterprise API Components:**
+```bash
+# Full API with enterprise components
+php artisan turbo:api Order \
+  --tests \
+  --factory \
+  --seeder \
+  --policies \
+  --actions \
+  --services \
+  --rules \
+  --observers
 
-| Code | Meaning |
-|------|---------|
-| 0 | Success |
-| 1 | General error |
-| 2 | Invalid arguments |
+# Service-oriented API
+php artisan turbo:api Payment \
+  --services \
+  --actions \
+  --rules \
+  --tests \
+  --policies
+```
 
-## 💡 Tips
+**Relationship Management:**
+```bash
+# E-commerce API with relationships
+php artisan turbo:api Product \
+  --belongs-to=Category \
+  --has-many=Review \
+  --has-many=OrderItem \
+  --tests \
+  --policies
 
-1. **Use `--force` carefully** - It overwrites existing files without backup
-2. **Combine options** - Most options work together for comprehensive scaffolding
-3. **Start with API** - Use `turbo:api` first, then add views if needed
-4. **Test early** - Always include `--tests` for quality code
-5. **Relationships matter** - Define them early for better code generation
+# Blog API with inline relationships
+php artisan turbo:api Post \
+  --relationships="user:belongsTo,comments:hasMany,category:belongsTo" \
+  --tests
+
+# Complex business model
+php artisan turbo:api OrderItem \
+  --belongs-to=Order \
+  --belongs-to=Product \
+  --has-one=Invoice \
+  --services \
+  --actions
+```
+
+**Laravel 11 Compatibility:**
+```bash
+# API with Laravel 11 optimizations
+php artisan turbo:api Analytics --tests --policies --services
+
+# The command automatically handles Laravel 11 API route requirements
+```
+
+**Force Overwrite:**
+```bash
+# Overwrite existing API files
+php artisan turbo:api Product --force --tests --policies
+```
+
+**Next Steps After Generation:**
+1. **Run migrations**: `php artisan migrate`
+2. **Add API routes**: Routes are automatically added to `routes/api.php`
+3. **Check routes**: `php artisan route:list --path=api`
+4. **Test API**: `GET /api/products` (example endpoint)
+5. **Configure authentication**: Set up API authentication if needed
+6. **Register observers**: Add to `AppServiceProvider` if using `--observers`
+7. **Register policies**: Add to `AuthServiceProvider` if using `--policies`
+
+### `turbo:schema {action}`
+
+Manage YAML schemas for complex projects with ModelSchema Enterprise features.
+
+**Signature:**
+```bash
+php artisan turbo:schema {action} [name] [target] [options]
+```
+
+**Actions:**
+- `create` - Create a new YAML schema file
+- `list` - List all available schemas
+- `show` - Display schema contents with full details
+- `validate` - Validate schema structure against ModelSchema
+- `diff` - Compare two schemas and show differences
+- `optimize` - Optimize schema for performance
+- `clear-cache` - Clear schema cache
+
+**Arguments:**
+- `name` - Schema name (required for create, show, validate, diff)
+- `target` - Target schema for diff comparison
+
+**Options:**
+- `--fields="field:type,field2:type"` - Define fields directly
+- `--template=basic|ecommerce|blog` - Use predefined template
+- `--force` - Overwrite existing schema file
+- `--strategy=standard|lazy|streaming` - Optimization strategy
+- `--format=text|json|yaml` - Output format for diff
+
+**Templates Available:**
+- `basic` - Simple schema with name, description, is_active
+- `ecommerce` - E-commerce with name, slug, price, stock, etc.
+- `blog` - Blog schema with title, slug, content, published_at
+
+**Examples:**
+
+**Create Operations:**
+```bash
+# Create basic schema
+php artisan turbo:schema create Product --fields="name:string,price:money,category:enum"
+
+# Create from template
+php artisan turbo:schema create Store --template=ecommerce
+
+# Create blog schema
+php artisan turbo:schema create Article --template=blog
+
+# Force overwrite existing
+php artisan turbo:schema create Product --fields="name:string" --force
+```
+
+**Schema Management:**
+```bash
+# List all available schemas
+php artisan turbo:schema list
+
+# Show detailed schema information
+php artisan turbo:schema show Product
+
+# Validate schema structure
+php artisan turbo:schema validate Product
+```
+
+**Schema Comparison:**
+```bash
+# Compare two schemas
+php artisan turbo:schema diff Product Order
+
+# Compare with custom target
+php artisan turbo:schema diff Product BlogPost
+
+# Compare with JSON output
+php artisan turbo:schema diff Product Order --format=json
+```
+
+**Performance Optimization:**
+```bash
+# Standard optimization
+php artisan turbo:schema optimize Product
+
+# Lazy loading optimization
+php artisan turbo:schema optimize Product --strategy=lazy
+
+# Streaming optimization for large datasets
+php artisan turbo:schema optimize Product --strategy=streaming
+
+# Clear optimization cache
+php artisan turbo:schema clear-cache
+```
+
+**Field Definition Syntax:**
+```bash
+# Basic field types
+--fields="name:string,email:email,age:integer"
+
+# With field modifiers
+--fields="name:string:nullable,price:decimal:unique,active:boolean:index"
+
+# Complex enterprise fields
+--fields="location:point,data:encrypted,status:enum,amount:money"
+```
+
+## 🏷️ V2.1.0 Field Types in Commands
+
+### Quick Field Definition Syntax
+
+```bash
+# Basic types
+--fields="name:string,email:email,age:integer"
+
+# V2.1.0 Enterprise types
+--fields="price:money,location:point,status:enum,data:encrypted"
+
+# With options
+--fields="name:string:255,price:decimal:10,2,active:boolean:1"
+
+# Relationships
+--belongs-to=User --has-many=Comment
+```
+
+### Supported Field Types in Commands
+
+**Basic Types:**
+- `string`, `text`, `longText`, `mediumText`
+- `integer`, `bigInteger`, `tinyInteger`, `smallInteger`
+- `decimal`, `float`, `double`, `boolean`
+
+**V2.1.0 Enterprise Types:**
+- `money` - Multi-currency support
+- `email` - Email with validation
+- `uuid` - UUID primary keys
+- `json` - JSON data storage
+- `point`, `polygon` - Geographic types
+- `enum`, `set` - Enumeration types
+- `encrypted` - Encrypted data
+- `foreignId` - Foreign key relationships
+
+**Date/Time Types:**
+- `date`, `dateTime`, `timestamp`, `time`
+
+## 🛠️ Configuration Commands
+
+### Publish Configuration
+
+```bash
+# Publish the configuration file
+php artisan vendor:publish --tag=turbomaker-config
+
+# Publish custom templates/stubs
+php artisan vendor:publish --tag=turbomaker-stubs
+```
+
+### Schema Directory Setup
+
+```bash
+# Create schemas directory
+mkdir -p resources/schemas
+
+# Set permissions
+chmod 755 resources/schemas
+```
+
+## 📊 V2.1.0 Performance
+
+### Generation Times
+
+```bash
+# Traditional generation (what you'll see)
+php artisan turbo:make Product
+# ⏱️ Typical time: 0.8-2.1s depending on complexity
+
+# With schema (optimized)
+php artisan turbo:make Product --schema=Product  
+# ⏱️ Optimized time: 0.4-1.2s (ModelSchema integration)
+```
+
+### Component Generation Matrix
+
+| Component | turbo:make | turbo:api | turbo:schema |
+|-----------|------------|-----------|--------------|
+| Model | ✅ | ✅ | ❌ |
+| Migration | ✅ | ✅ | ❌ |
+| Controllers | ✅ (Web+API) | ✅ (API only) | ❌ |
+| Requests | ✅ | ✅ | ❌ |
+| Resources | ✅ | ✅ | ❌ |
+| Views | ✅ (unless --api) | ❌ | ❌ |
+| Routes | ✅ | ✅ | ❌ |
+| Tests | ✅ (with --tests) | ✅ (with --tests) | ❌ |
+| Factory | ✅ (with --factory) | ✅ (with --factory) | ❌ |
+| Seeder | ✅ (with --seeder) | ✅ (with --seeder) | ❌ |
+| Policies | ✅ (with --policies) | ✅ (with --policies) | ❌ |
+| Actions | ✅ (with --actions) | ✅ (with --actions) | ❌ |
+| Services | ✅ (with --services) | ✅ (with --services) | ❌ |
+| Rules | ✅ (with --rules) | ✅ (with --rules) | ❌ |
+| Observers | ✅ (with --observers) | ✅ (with --observers) | ❌ |
+| Schema Files | ❌ | ❌ | ✅ |
+
+## 🎯 Best Practices
+
+### Schema-First Development
+
+```bash
+# 1. Create schema first
+php artisan turbo:schema create Product --fields="name:string,price:money,category:enum"
+
+# 2. Edit schema file with relationships and validation
+# Edit: resources/schemas/Product.yaml
+
+# 3. Generate from schema
+php artisan turbo:make Product --schema=Product --tests --factory
+```
+
+### Progressive Enhancement
+
+```bash
+# 1. Start with basic module
+php artisan turbo:make Post
+
+# 2. Add API version if needed
+php artisan turbo:api Post
+
+# 3. Create/modify schemas for complex projects
+php artisan turbo:schema create Post --template=blog
+```
+
+### Enterprise Workflow
+
+```bash
+# Generate complete enterprise module
+php artisan turbo:make Order \
+  --schema=Order \
+  --tests \
+  --factory \
+  --seeder \
+  --policies \
+  --actions \
+  --services \
+  --rules \
+  --observers \
+  --force
+```
 
 ---
 
-**Laravel TurboMaker** - Commands Reference
+**TurboMaker V2.1.0** - Real commands for real Laravel development with ModelSchema integration!
 
-[🏠 Home](Home) | [📖 Getting Started](Getting-Started) | [🔗 Relationships](Relationships) | [📋 Schema System](Schema-System) | [⚙️ Configuration](Configuration)
+[🏠 Home](Home) | [📖 Getting Started](Getting-Started) | [🏷️ Field Types](Field-Types) | [📊 Schema System](Schema-System)
