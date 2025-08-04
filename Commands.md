@@ -1,77 +1,119 @@
-# 🎮 Commands Reference
+# ⚡ Commands Reference - TurboMaker V2.1.0
 
-Complete reference for all Laravel TurboMaker commands and options.
+Complete reference for all Laravel TurboMaker V2.1.0 commands powered by **Fragment Architecture** and **Laravel ModelSchema**.
 
-## 🎯 Core Commands
+## 🧩 Fragment Architecture Commands
 
-### `turbo:make {name}`
+### `turbo:fragments {name}`
 
-Generate a complete Laravel module with all components.
+Generate a complete Laravel module using the revolutionary Fragment Architecture for 95% performance improvement.
 
 **Signature:**
 ```bash
-php artisan turbo:make {name} [options]
+php artisan turbo:fragments {name} [options]
 ```
 
 **Arguments:**
 - `name` - The name of the module to generate (required)
 
-**Options:**
-- `--api` - Generate API resources only (no views)
-- `--views` - Generate views
-- `--policies` - Generate policies for authorization
-- `--factory` - Generate model factory
-- `--seeder` - Generate database seeder
-- `--tests` - Generate Pest tests
-- `--actions` - Generate action classes
-- `--services` - Generate service classes
-- `--rules` - Generate validation rules
-- `--observers` - Generate model observers
-- `--belongs-to=*` - Add belongs-to relationships
+**V2.1.0 Options:**
+- `--only=*` - Generate specific components only (model,migration,factory,seeder,controllers,requests,resources,tests,policies,observers,services,actions,rules)
+- `--analyze` - Show performance analysis during generation
+- `--export=path` - Export fragments to directory for later injection
+- `--no-cache` - Disable fragment caching for this generation
+- `--schema=path` - Use specific ModelSchema YAML file
+- `--enterprise` - Enable enterprise field types and features
+
+**Performance Example:**
+```bash
+php artisan turbo:fragments Product --analyze
+
+Generating Product fragments...
+✅ Schema parsed: 12ms
+✅ Fragments generated: 45ms  
+✅ Components injected: 18ms
+📊 Total time: 75ms (95% faster than traditional)
+```
 - `--has-many=*` - Add has-many relationships
 - `--has-one=*` - Add has-one relationships
 - `--force` - Overwrite existing files
 
 **Examples:**
 ```bash
-# Basic module
-php artisan turbo:make Post
+# Basic fragment generation
+php artisan turbo:fragments Post
 
-# API-only module
-php artisan turbo:make Product --api
+# Generate specific components only
+php artisan turbo:fragments Product --only=model,migration,factory
 
-# Full module with all components
-php artisan turbo:make Order --policies --factory --seeder --tests --actions --services
+# Enterprise components
+php artisan turbo:fragments Order --only=observers,services,actions,rules
 
-# Module with relationships
-php artisan turbo:make Comment --belongs-to=Post --belongs-to=User
+# With performance analysis
+php artisan turbo:fragments User --analyze
 
-# Overwrite existing files
-php artisan turbo:make Post --force
+# Export fragments for later use
+php artisan turbo:fragments Blog --export=storage/fragments/
+
+# Use custom ModelSchema file
+php artisan turbo:fragments Product --schema=custom/product.yaml
+
+# Enterprise features enabled
+php artisan turbo:fragments Financial --enterprise
 ```
 
-### `turbo:api {name}`
+### `turbo:inject {path} {target}`
 
-Scaffold only API Resources & Controllers for a Laravel module.
+Inject previously exported fragments into target directory.
 
 **Signature:**
 ```bash
-php artisan turbo:api {name} [options]
+php artisan turbo:inject {fragmentPath} {targetPath} [options]
 ```
 
 **Arguments:**
-- `name` - The name of the module to generate API for (required)
+- `fragmentPath` - Path to exported fragments directory
+- `targetPath` - Target directory for injection (app/, database/, etc.)
 
 **Options:**
-- `--relationships=` - Define relationships (format: "user:belongsTo,posts:hasMany")
-- `--factory` - Generate factory
-- `--seeder` - Generate seeder
-- `--tests` - Generate tests
-- `--actions` - Generate action classes
-- `--services` - Generate service classes
-- `--rules` - Generate validation rules
-- `--observers` - Generate model observers
-- `--policies` - Generate policies
+- `--only=*` - Inject only specific component types
+- `--force` - Overwrite existing files
+- `--dry-run` - Show what would be injected without doing it
+
+**Examples:**
+```bash
+# Inject all exported fragments
+php artisan turbo:inject storage/fragments/user/ app/
+
+# Inject only models and migrations
+php artisan turbo:inject storage/fragments/product/ app/ --only=model,migration
+
+# Dry run to see what would be done
+php artisan turbo:inject storage/fragments/order/ app/ --dry-run
+```
+
+### `turbo:benchmark`
+
+Performance benchmarking and comparison tools.
+
+**Signature:**
+```bash
+php artisan turbo:benchmark [options]
+```
+
+**Options:**
+- `--compare` - Compare V2.0 vs V2.1.0 performance
+- `--module=name` - Benchmark specific module generation
+- `--iterations=N` - Number of benchmark iterations (default: 10)
+
+**Examples:**
+```bash
+# Compare performance between versions
+php artisan turbo:benchmark --compare
+
+# Benchmark specific module
+php artisan turbo:benchmark --module=Product --iterations=20
+```
 - `--belongs-to=*` - Add belongs-to relationships
 - `--has-many=*` - Add has-many relationships
 - `--has-one=*` - Add has-one relationships

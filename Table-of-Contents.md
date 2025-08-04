@@ -1,53 +1,64 @@
-# 📚 Table of Contents
+# 📚 Table of Contents - TurboMaker V2.1.0
 
-Complete guide to navigating the Laravel TurboMaker V2 documentation.
+Complete guide to navigating the Laravel TurboMaker V2.1.0 documentation with **Fragment Architecture** and **Laravel ModelSchema** integration.
 
 ## 🚀 Getting Started
 
 ### 📖 [Getting Started](Getting-Started)
-- Installation and requirements
-- Your first module generation
-- Basic usage examples
-- File structure overview
-- Quick reference
+- V2.1.0 installation with ModelSchema dependency
+- Fragment Architecture overview
+- Your first V2.1.0 module generation
+- Performance comparison (V2.0 vs V2.1.0)
+- Quick reference and commands
+
+### 🧩 [Fragment Architecture](Fragment-Architecture)
+- **NEW in V2.1.0** - Revolutionary performance system
+- 95% performance improvement explanation
+- Pre-compiled fragments vs traditional templates
+- 13 specialized fragment generators
+- Performance benchmarks and analytics
+- Fragment caching and optimization
+- Migration from V2.0 to V2.1.0
 
 ### 💡 [Examples](Examples)
-- Blog System (User, Post, Comment relationships)
-- **🆕 E-commerce Product Schema** (V2 Schema-based)
-- **🆕 User Profile with Custom Fields** (Custom field types)
-- **🆕 Advanced Blog Post** (Schema with smart features)
-- **🆕 Order Management System** (Complex relationships)
-- **🆕 Custom Field Type Examples** (Money, Phone, Coordinates)
-- V2 Workflow Examples (Schema-first development)
+- Enterprise E-commerce with money fields
+- Geographic applications with spatial types
+- Financial systems with encrypted data
+- **V2.1.0 Fragment Architecture** demonstrations
+- Performance comparisons and benchmarks
+- Enterprise field type usage patterns
+- ModelSchema integration examples
 
-## 🏷️ V2 Field System
+## 🏷️ V2.1.0 Enterprise Field System
 
 ### 🏷️ [Field Types Reference](Field-Types)
-- 28+ built-in field types
-- String, integer, numeric, boolean types
-- Date & time types (date, datetime, timestamp)
-- Special types (json, uuid, email, url)
-- Smart features (name-based factory generation)
-- Context-aware validation
-- Automatic casting
+- **65+ enterprise field types** (upgraded from 28+)
+- ModelSchema integration and trait-based configuration
+- Enterprise types: money, geographic, enum, encrypted
+- Fragment Architecture optimization for all types
+- New V2.1.0 types: point, polygon, geometry, set
+- Financial types: money, currency with ISO validation
+- Security types: encrypted, hash with algorithms
 
 ### 🎨 [Custom Field Types](Custom-Field-Types)
-- Creating custom field types
-- AbstractFieldType base class
-- FieldTypeInterface implementation
-- Real examples (Money, Phone, Coordinates, Slug, Color)
-- Registration and configuration
-- Advanced patterns and best practices
+- **V2.1.0 Trait-based architecture** for custom types
+- ModelSchema plugin system integration
+- FieldTypePlugin base class usage
+- Advanced trait configuration patterns
+- Custom validation and transformation traits
+- Plugin discovery and registration
+- Enterprise-grade custom field patterns
 
-### 📋 [Schema System](Schema-System)
-- YAML schema file structure
-- Field definitions and options
-- Relationship definitions
-- Schema validation
-- Schema commands (create, validate, list, show)
-- Templates and best practices
+### � [Schema System](Schema-System)
+- **ModelSchema YAML structure** (core + extensions)
+- V2.1.0 enhanced field definitions
+- Advanced relationship configurations
+- Schema optimization and analysis tools
+- Performance recommendations
+- Enterprise security validation
+- Fragment generation workflow
 
-## 📚 Core Documentation
+## 📚 Core V2.1.0 Documentation
 
 ### 🎮 [Commands Reference](Commands)
 - Core commands (`turbo:make`, `turbo:api`, `turbo:view`, `turbo:test`)

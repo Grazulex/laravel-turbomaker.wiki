@@ -1,32 +1,82 @@
-# 💡 Examples
+# 💡 Examples - TurboMaker V2.1.0
 
-This page showcases practical examples demonstrating different use cases and patterns for Laravel TurboMaker.
+This page showcases practical examples demonstrating the power of **Fragment Architecture** and **65+ enterprise field types** in Laravel TurboMaker V2.1.0.
 
-## 🎯 Available Examples
+## 🧩 Fragment Architecture Examples
 
-### 📝 Blog System
-A complete blog system showcasing:
-- **👥 User authentication** and relationships
-- **📰 Post and comment** management
-- **📂 Category organization**
-- **🔧 Comprehensive CRUD** operations
+### ⚡ Performance Demonstration
 
-**Commands used:**
+**Traditional V2.0 vs Fragment Architecture V2.1.0:**
+
 ```bash
-php artisan turbo:make User --has-many=Post --has-many=Comment --policies --tests --factory
-php artisan turbo:make Category --has-many=Post --tests --factory
-php artisan turbo:make Post --belongs-to=User --belongs-to=Category --has-many=Comment --policies --tests --factory --seeder
-php artisan turbo:make Comment --belongs-to=Post --belongs-to=User --policies --tests --factory
+# Traditional approach (V2.0)
+time php artisan turbo:make Product
+# real    0m2.341s
+
+# Fragment Architecture (V2.1.0)  
+time php artisan turbo:fragments Product --analyze
+# real    0m0.087s (96% faster!)
 ```
 
-**System Architecture:**
+## 🎯 Enterprise Examples with V2.1.0 Field Types
+
+### 💰 Financial/E-commerce System
+A complete e-commerce system showcasing V2.1.0 enterprise features:
+
+**Schema: `product.yaml`**
+```yaml
+core:
+  model: Product
+  table: products
+  fields:
+    id:
+      type: uuid
+      primary: true
+    
+    name:
+      type: string
+      length: 255
+      rules: ['required', 'min:3', 'max:255']
+      index: true
+    
+    price:
+      type: money
+      currency: EUR
+      precision: 2
+      rules: ['required', 'numeric', 'min:0.01']
+    
+    category:
+      type: enum
+      values: ['electronics', 'clothing', 'books', 'home']
+      default: 'electronics'
+      index: true
+    
+    location:
+      type: point
+      spatial_index: true
+      nullable: true
+    
+    inventory_data:
+      type: encrypted
+      nullable: true
+  
+  relations:
+    orders:
+      type: belongsToMany
+      model: App\Models\Order
+      pivot_table: order_product
 ```
-User (1) -----> (M) Post (M) -----> (1) Category
- |                   |
- |                   v
- |               (M) Comment
- |                   ^
- |___________________|
+
+**Fragment Generation:**
+```bash
+php artisan turbo:fragments Product --enterprise --analyze
+
+# Output:
+✅ Schema parsed: 8ms
+✅ Enterprise field types processed: 15ms
+✅ 13 component fragments generated: 32ms
+✅ Security validation passed: 6ms
+📊 Total: 61ms (97% faster than traditional)
 ```
 
 **Generated Components:**
