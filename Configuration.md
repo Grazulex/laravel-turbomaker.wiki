@@ -124,9 +124,12 @@ return [
     |--------------------------------------------------------------------------
     |
     | Configure view generation and layout options.
+    | The 'extension' option allows you to use different view file extensions
+    | such as .vue, .svelte, .jsx, etc. instead of the default .blade.php.
     |
     */
     'views' => [
+        'extension' => '.blade.php', // View file extension (.vue, .svelte, .jsx, etc.)
         'layout' => 'layouts.app',
         'css_framework' => 'bootstrap', // 'bootstrap', 'tailwind', 'none'
         'generate_pagination' => true,
@@ -242,11 +245,50 @@ Customize view generation:
 
 ```php
 'views' => [
+    'extension' => '.blade.php',    // View file extension (.vue, .svelte, .jsx, etc.)
     'layout' => 'layouts.admin',    // Custom layout
     'css_framework' => 'tailwind',  // Use Tailwind CSS
     'items_per_page' => 25,         // Pagination
 ],
 ```
+
+#### 🔧 Custom View Extensions
+
+TurboMaker supports custom view file extensions for use with different frontend frameworks:
+
+```php
+// For Vue.js
+'views' => [
+    'extension' => '.vue',
+],
+
+// For Svelte
+'views' => [
+    'extension' => '.svelte',
+],
+
+// For React JSX
+'views' => [
+    'extension' => '.jsx',
+],
+
+// For React TSX
+'views' => [
+    'extension' => '.tsx',
+],
+```
+
+You can also configure this via environment variable:
+
+```bash
+TURBOMAKER_VIEW_EXTENSION=.vue
+```
+
+> **Note:** When using custom extensions, you should also publish and customize the view stubs to generate appropriate syntax for your framework:
+> ```bash
+> php artisan vendor:publish --tag=turbomaker-stubs
+> ```
+> Then modify the stubs in `resources/stubs/turbomaker/` to generate Vue, Svelte, or React components instead of Blade templates.
 
 ### 🌐 API Configuration
 
