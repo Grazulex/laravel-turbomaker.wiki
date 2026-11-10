@@ -137,11 +137,13 @@ php artisan turbo:make Invoice --actions --services --rules
 
 ### 🔄 Force Overwrite
 
-Use `--force` to overwrite existing files:
+`turbo:make` refuses to overwrite existing files: if any file it would generate already exists, it lists them and writes nothing. Use `--force` to overwrite them:
 
 ```bash
 php artisan turbo:make Post --force
 ```
+
+Set `TURBOMAKER_SCHEMA_BACKUP=true` to keep a `.bak` copy of every file overwritten with `--force` (see [Configuration](Configuration)).
 
 ## 📁 What's Generated?
 

@@ -73,17 +73,25 @@ php artisan turbo:make OrderItem --belongs-to=Order --belongs-to=Product --tests
 
 ### 📦 Feature-Based Organization
 
-Organize by features rather than file types:
+Organize by features rather than file types by pointing `paths` to a feature directory. The values are plain directories (no placeholder is replaced), so set them before generating each feature, for example from the environment in `config/turbomaker.php`:
 
-```bash
-# Configure custom paths in config/turbomaker.php
+```php
+// config/turbomaker.php
 'paths' => [
-    'models' => 'app/Features/{Feature}/Models',
-    'controllers' => 'app/Features/{Feature}/Http/Controllers',
-    'services' => 'app/Features/{Feature}/Services',
-    'actions' => 'app/Features/{Feature}/Actions',
+    'models' => 'app/Features/'.env('TURBOMAKER_FEATURE', 'Shared').'/Models',
+    'controllers' => 'app/Features/'.env('TURBOMAKER_FEATURE', 'Shared').'/Http/Controllers',
+    'services' => 'app/Features/'.env('TURBOMAKER_FEATURE', 'Shared').'/Services',
+    'actions' => 'app/Features/'.env('TURBOMAKER_FEATURE', 'Shared').'/Actions',
 ],
 ```
+
+```bash
+TURBOMAKER_FEATURE=Billing php artisan turbo:make Invoice --services --actions
+```
+
+This relies on `env()` being read at runtime, so it does not work while the configuration is cached (`php artisan config:cache`).
+
+Only the file locations change: the generated classes keep the Laravel namespaces (`App\Models`, `App\Services`, ...), so adjust them after generation or through published stubs. See **[Configuration](Configuration#-file-paths)** for how paths are resolved.
 
 ## 🧪 Advanced Testing Patterns
 
@@ -409,16 +417,17 @@ php artisan turbo:make Product --tests --factory -vvv
 
 ### 💾 File Conflict Resolution
 
-Handle file conflicts gracefully:
+Without `--force`, `turbo:make` stops before writing anything when one of the files it would generate already exists, and lists those files.
 
 ```bash
-# Always overwrite (use with caution)
+# Overwrite existing files (use with caution)
 php artisan turbo:make Product --force
 
-# Backup existing files before generation
-cp -r app/Models/Product.php app/Models/Product.php.bak
-php artisan turbo:make Product --force
+# Keep a timestamped .bak copy of every overwritten file
+TURBOMAKER_SCHEMA_BACKUP=true php artisan turbo:make Product --force
 ```
+
+The backup is controlled by `turbomaker.schemas.backup_on_generate`; each overwritten file is copied to `<file>.<timestamp>.bak` before being replaced.
 
 ## ✅ Best Practices for Large Projects
 

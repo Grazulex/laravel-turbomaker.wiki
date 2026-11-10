@@ -36,6 +36,9 @@ php artisan turbo:make {name} [options]
 - `--fragments` - Use fragment-based generation for performance
 - `--force` - Overwrite existing files
 
+**Existing Files:**
+Without `--force`, `turbo:make` checks every file it would write before writing anything. If one of them already exists, the command lists the existing files, writes nothing (not even a new migration) and exits with a failure code. With `--force`, the files are overwritten; set `turbomaker.schemas.backup_on_generate` (`TURBOMAKER_SCHEMA_BACKUP=true`) to keep a `<file>.<timestamp>.bak` copy of each overwritten file. Migrations get a new timestamped name on every run, so they never overwrite an existing migration.
+
 **What's Generated:**
 - **Model**: `app/Models/{Name}.php` with relationships and optimizations
 - **Controllers**: Web & API controllers with CRUD operations
