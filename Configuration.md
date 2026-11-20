@@ -228,6 +228,27 @@ The paths are also used for the overwrite check (`--force`) and for the file lis
 
 `cache_ttl` is the lifetime, in seconds, of parsed schema files kept in the Laravel cache when `schemas.cache_enabled` is on. A missing, zero or non-numeric value falls back to one hour. The schema cache is never used in the `testing` environment.
 
+### 📤 Export
+
+```php
+'export' => [
+    'formats' => ['openapi', 'json'],
+    'include_timestamps' => true,
+    'compress_output' => false,
+],
+```
+
+`formats` lists the formats enabled for `php artisan turbo:schema export {name} --format=...` (see [Commands](Commands)):
+
+| Format | Output |
+|--------|--------|
+| `openapi` | OpenAPI 3.0.3 document (JSON) of the REST API generated for the schema |
+| `json` | The schema file converted to JSON |
+
+Asking for a format that is not in the list fails with `Export format '...' is disabled`. When the key is missing, both formats are enabled. Other values (such as `csv` or `html`) have no effect.
+
+> **Upgrading:** configuration files published before the export command list `['json', 'csv', 'html']`, which does not enable `openapi`. Add `'openapi'` to the list in your `config/turbomaker.php` to use the OpenAPI export.
+
 ### 🧹 Removed Keys
 
 `defaults.show_progress`, `defaults.output_path` and `performance.memory_limit` were never read by the package and are no longer part of the shipped configuration. If your published `config/turbomaker.php` still contains them, you can delete them: they have no effect.

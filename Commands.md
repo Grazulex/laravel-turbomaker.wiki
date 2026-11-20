@@ -316,18 +316,21 @@ php artisan turbo:schema {action} [name] [target] [options]
 - `validate` - Validate schema structure against ModelSchema
 - `diff` - Compare two schemas and show differences
 - `optimize` - Optimize schema for performance
+- `export` - Export a schema as an OpenAPI document or as JSON
 - `clear-cache` - Clear schema cache
 
 **Arguments:**
-- `name` - Schema name (required for create, show, validate, diff)
+- `name` - Schema name (required for create, show, validate, diff, export)
 - `target` - Target schema for diff comparison
 
 **Options:**
 - `--fields="field:type,field2:type"` - Define fields directly
 - `--template=basic|ecommerce|blog` - Use predefined template
-- `--force` - Overwrite existing schema file
+- `--force` - Overwrite existing schema file (or, with `export`, the output file)
 - `--strategy=standard|lazy|streaming` - Optimization strategy
 - `--format=text|json|yaml` - Output format for diff
+- `--format=openapi|json` - Output format for export (default: `openapi`)
+- `--output=path` - File to write the export to (printed to the console when omitted)
 
 **Templates Available:**
 - `basic` - Simple schema with name, description, is_active
@@ -389,6 +392,33 @@ php artisan turbo:schema optimize Product --strategy=streaming
 # Clear optimization cache
 php artisan turbo:schema clear-cache
 ```
+
+**Export:**
+```bash
+# Print the OpenAPI document of the Product API
+php artisan turbo:schema export Product
+
+# Write it to a file (relative paths are resolved from the project root)
+php artisan turbo:schema export Product --format=openapi --output=docs/openapi/product.json
+
+# Overwrite an existing export file
+php artisan turbo:schema export Product --output=docs/openapi/product.json --force
+
+# Export the schema file itself as JSON
+php artisan turbo:schema export Product --format=json --output=storage/app/product.schema.json
+```
+
+The `openapi` format produces an OpenAPI 3.0.3 document (JSON) describing the REST API that `turbo:api` / `turbo:make` generate for the schema:
+
+- **Paths**: the `Route::apiResource()` routes, e.g. for `Product`: `GET|POST /products` and `GET|PUT|PATCH|DELETE /products/{product}`. The server URL is `APP_URL` followed by `/api`.
+- **Responses**: `200` with the resource wrapped in `data`, a paginated collection (`data`, `links`, `meta`) for the list, `201` on creation, `204` on deletion, `404` and `422` (Laravel validation error body).
+- **Components**: `{Model}` (the API resource: `id`, the schema fields, `created_at`/`updated_at` unless `options.timestamps` is `false`, `deleted_at` when `options.soft_deletes` is `true`), `{Model}Collection`, `Store{Model}Request`, `Update{Model}Request` and `ValidationError`.
+- **Fields**: each field type is mapped to an OpenAPI type and format (`integer`, `bigInteger`/`foreignId` → `integer` int64, `boolean`, `date`, `datetime`/`timestamp` → `date-time`, `email`, `uuid`, `url` → `uri`, `json` → `object`, `enum` → `string` with its `values`, `set` → array of strings...). Unknown types become `string`. `nullable`, `default`, `length` (as `maxLength` for strings) and `comment`/`description` are carried over. Decimals are typed `number` in request bodies and `string` (format `decimal`) in responses, since Laravel serializes the `decimal` cast as a string.
+- **Required**: in the resource, every non-nullable field; in `Store{Model}Request`, every non-nullable field without a default. `Update{Model}Request` has no required fields.
+
+Both the flat schema format (`fields:` at the root) and the `core:` format are supported; with `core:`, `core.model` gives the model name. Relationships are not part of the document since the generated API resources do not include them.
+
+The formats that can be used are listed in the `export.formats` configuration key (see [Configuration](Configuration#-export)).
 
 **Field Definition Syntax:**
 ```bash
