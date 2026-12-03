@@ -21,6 +21,7 @@ php artisan turbo:make {name} [options]
 - `--fields="name:string,email:email"` - Quick field definition with modifiers
 - `--api` - Generate API resources only (no views)
 - `--views` - Generate views (default: true unless --api)
+- `--form` - Generate a Blade form partial built from the schema fields (see [Form Generation](#form-generation))
 - `--tests` - Generate Pest tests
 - `--factory` - Generate model factory
 - `--seeder` - Generate database seeder
@@ -46,6 +47,7 @@ Without `--force`, `turbo:make` checks every file it would write before writing 
 - **Form Requests**: Validation for Store/Update operations with enterprise rules
 - **API Resources**: JSON transformations for API responses
 - **Views**: Complete CRUD views (index, create, edit, show) - unless --api
+- **Form**: `resources/views/{name}/_form.blade.php`, one control per schema field (with --form)
 - **Routes**: Both web and API routes with correct naming
 - **Tests**: Feature and unit tests using Pest framework (optional)
 - **Factory**: Model factory for testing and seeding (optional)
@@ -152,6 +154,55 @@ php artisan turbo:make Product \
   --has-many=OrderItem \
   --belongs-to=Category
 ```
+
+#### Form Generation
+
+`--form` builds a Blade form from the fields of the schema (`--schema` or `--fields`):
+
+```bash
+# Form partial + create/edit views that include it
+php artisan turbo:make Post --schema=Post --form
+
+# Quick fields
+php artisan turbo:make Product --fields="name:string,price:decimal,active:boolean" --form
+
+# Only the partial, without the CRUD views
+php artisan turbo:make Product --schema=Product --api --form
+```
+
+What is written:
+
+- `resources/views/{name}/_form.blade.php` (for `Post`: `resources/views/post/_form.blade.php`): the form controls, without the `<form>` tag. It follows `turbomaker.paths.views` and `turbomaker.views.extension` like the other views.
+- When the views are generated too, `create` and `edit` include the partial (`@include('post._form')`) instead of their hard-coded `name` input. Without `--form`, the views are unchanged.
+
+The partial reads the record being edited from an optional `$model` variable, which is the variable the generated web controller passes to the `edit` view. On the `create` view the variable is absent and the controls are empty (or hold the schema default). Every control repopulates from `old()` and shows its validation error with `@error`.
+
+| Field type | Control |
+|------------|---------|
+| `string`, `uuid` and any type not listed here | `<input type="text">` (`maxlength` from `length`) |
+| `email`, `url`, `password` | `<input>` of the same type (a password is never pre-filled) |
+| `text`, `mediumText`, `longText`, `json` | `<textarea>` (JSON values cast to arrays are shown as JSON text) |
+| `integer`, `bigInteger`, `tinyInteger`, `smallInteger`, `unsigned*`, `foreignId` | `<input type="number" step="1">` |
+| `decimal`, `float`, `double`, `money` | `<input type="number">` with a `step` matching `scale` (`0.01` for a scale of 2, `any` otherwise) |
+| `boolean` | Checkbox, with a hidden `0` input so that unchecking is submitted |
+| `date` / `dateTime`, `timestamp` / `time` | `<input type="date">` / `datetime-local` / `time` |
+| `enum` with `values` | `<select>` with one option per value |
+| `set` with `values` | `<select multiple>` named `field[]` |
+
+Rules applied to every field:
+
+- **Required**: a control gets the `required` attribute when the field is not `nullable` and has no `default`. Checkboxes are never required.
+- **Defaults**: numeric and boolean defaults, and string defaults made of letters, digits, spaces, dots, dashes and underscores, pre-fill the control on the create view.
+- **Enum values** are read from `values` (next to `type` or under `attributes`), or from an `in:` validation rule. An `enum`/`set` field without values gets a text input.
+- **Foreign keys**: `belongsTo` relationships of the schema and `--belongs-to` models add a numeric `{relation}_id` input. Replace it with a `<select>` of the related records to suit your application.
+- **Left out**: `id`, `created_at`, `updated_at`, `deleted_at`, binary, geometry (`point`, `polygon`, ...) and morph columns, and fields whose name is not a plain identifier (letters, digits and underscores).
+- Without schema, the form holds the same single `name` field as the other generated files.
+
+The markup uses the Bootstrap classes of the other generated views. To change it, publish the stubs and edit `view.form.stub`, `view.create.form.stub` and `view.edit.form.stub` (see [Custom Templates](Custom-Templates)). Set `turbomaker.defaults.generate_forms` (`TURBOMAKER_GENERATE_FORMS=true`) to generate the form on every `turbo:make` run.
+
+Like any other generated file, an existing `_form` view is never overwritten without `--force`.
+
+Only Blade forms are generated: there is no `--livewire` or `--filament` option.
 
 **Performance Optimization:**
 ```bash
@@ -516,6 +567,7 @@ php artisan turbo:make Product --schema=Product
 | Requests | ✅ | ✅ | ❌ |
 | Resources | ✅ | ✅ | ❌ |
 | Views | ✅ (unless --api) | ❌ | ❌ |
+| Form partial | ✅ (with --form) | ❌ | ❌ |
 | Routes | ✅ | ✅ | ❌ |
 | Tests | ✅ (with --tests) | ✅ (with --tests) | ❌ |
 | Factory | ✅ (with --factory) | ✅ (with --factory) | ❌ |

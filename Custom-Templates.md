@@ -30,8 +30,11 @@ stubs/
 ├── service.stub            # Service classes
 ├── test.feature.stub       # Feature tests
 ├── test.unit.stub          # Unit tests
+├── view.create.form.stub   # Create views including the form partial (--form)
 ├── view.create.stub        # Create views
+├── view.edit.form.stub     # Edit views including the form partial (--form)
 ├── view.edit.stub          # Edit views
+├── view.form.stub          # Form partial built from the schema fields (--form)
 ├── view.index.stub         # Index views
 └── view.show.stub          # Show views
 ```
@@ -312,6 +315,38 @@ describe('{{ class }} CRUD Operations', function () {
 </div>
 @endsection
 ```
+
+### 📝 Form Stubs
+
+`turbo:make --form` uses three stubs. A copy published in `resources/stubs/turbomaker/` takes precedence over the package one.
+
+| Stub | Generated file | Role |
+|------|----------------|------|
+| `view.form.stub` | `{name}/_form` | Wraps the form controls |
+| `view.create.form.stub` | `{name}/create` | Create view including the partial |
+| `view.edit.form.stub` | `{name}/edit` | Edit view including the partial |
+
+Placeholders available in these stubs:
+
+| Placeholder | Description | Example for `BlogPost` |
+|-------------|-------------|------------------------|
+| `{{ studly_name }}` | Model name | `BlogPost` |
+| `{{ snake_name }}` | View folder | `blog_post` |
+| `{{ kebab_name }}` | Kebab-case name | `blog-post` |
+| `{{ plural_kebab }}` | Route name prefix | `blog-posts` |
+| `{{ plural_snake }}` | Plural snake-case name | `blog_posts` |
+| `{{ plural_studly }}` | Plural model name | `BlogPosts` |
+| `{{ form_fields }}` | The controls built from the schema fields (`view.form.stub` only) | `<div class="form-group mb-3">...` |
+
+**Custom view.form.stub wrapping the controls in a fieldset:**
+```blade
+<fieldset>
+    <legend>{{ studly_name }}</legend>
+{{ form_fields }}
+</fieldset>
+```
+
+The controls themselves (one Bootstrap `form-group` per field) are built by the package from the field types and are not part of a stub; see [Commands](Commands#form-generation) for the mapping. The form stubs read the record from `$model`, the variable passed by the generated web controller.
 
 ## ⚙️ Configuration
 
