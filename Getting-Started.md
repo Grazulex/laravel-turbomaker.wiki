@@ -145,6 +145,12 @@ php artisan turbo:make Post --force
 
 Set `TURBOMAKER_SCHEMA_BACKUP=true` to keep a `.bak` copy of every file overwritten with `--force` (see [Configuration](Configuration)).
 
+To check first, add `--dry-run`: the command lists the files it would create or overwrite, and those already there, without writing anything:
+
+```bash
+php artisan turbo:make Post --dry-run
+```
+
 ## 📁 What's Generated?
 
 ### File Structure

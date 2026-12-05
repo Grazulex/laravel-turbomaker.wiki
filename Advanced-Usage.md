@@ -420,6 +420,10 @@ php artisan turbo:make Product --tests --factory -vvv
 Without `--force`, `turbo:make` stops before writing anything when one of the files it would generate already exists, and lists those files.
 
 ```bash
+# See which files would be created, overwritten or are already there, without writing anything
+php artisan turbo:make Product --dry-run
+php artisan turbo:make Product --force --dry-run
+
 # Overwrite existing files (use with caution)
 php artisan turbo:make Product --force
 

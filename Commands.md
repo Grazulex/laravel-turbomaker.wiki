@@ -36,9 +36,29 @@ php artisan turbo:make {name} [options]
 - `--optimize` - Enable ModelSchema optimization (lazy loading, streaming)
 - `--fragments` - Use fragment-based generation for performance
 - `--force` - Overwrite existing files
+- `--dry-run` - List the files that would be created or overwritten, without writing anything (see [Dry Run](#dry-run))
 
 **Existing Files:**
 Without `--force`, `turbo:make` checks every file it would write before writing anything. If one of them already exists, the command lists the existing files, writes nothing (not even a new migration) and exits with a failure code. With `--force`, the files are overwritten; set `turbomaker.schemas.backup_on_generate` (`TURBOMAKER_SCHEMA_BACKUP=true`) to keep a `<file>.<timestamp>.bak` copy of each overwritten file. Migrations get a new timestamped name on every run, so they never overwrite an existing migration.
+
+#### Dry Run
+
+`--dry-run` runs the same checks as a real generation, with the same options, and prints every file the command would write, grouped by type, with its status. Nothing is written: no file, no directory, no migration, no backup.
+
+```bash
+php artisan turbo:make Product --schema=Product --api --dry-run
+php artisan turbo:make Product --schema=Product --api --force --dry-run
+```
+
+| Status | Meaning |
+|--------|---------|
+| `create` | The file does not exist yet and would be created |
+| `overwrite` | The file exists and would be overwritten (only with `--force`) |
+| `exists` | The file exists; without `--force` the generation would stop and write nothing |
+
+A summary line follows (`Summary: 9 to create, 0 to overwrite, 1 already existing.`). When some files have the `exists` status, the command reminds you that the real run would stop and that `--force` overwrites them. Migrations always show `create`: their name is timestamped. The paths follow `turbomaker.paths` (see [Configuration](Configuration)).
+
+The dry run exits with a success code, even when existing files are reported. It exits with a failure code when the generation itself is invalid (for instance an invalid module name or schema).
 
 **What's Generated:**
 - **Model**: `app/Models/{Name}.php` with relationships and optimizations
@@ -239,6 +259,7 @@ php artisan turbo:api {name} [options]
 - `--has-many=Model` - Add has-many relationships (multiple)
 - `--has-one=Model` - Add has-one relationships (multiple)
 - `--force` - Overwrite existing files
+- `--dry-run` - List the files that would be created or overwritten, without writing anything (same output as [`turbo:make --dry-run`](#dry-run))
 
 **What's Generated (API-Only):**
 - **Model**: `app/Models/{Name}.php` with relationships
